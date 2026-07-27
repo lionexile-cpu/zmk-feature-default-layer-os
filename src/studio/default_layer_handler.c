@@ -69,7 +69,7 @@ static void build_state(cormoran_default_layer_StateResponse *state) {
 #endif
 
 #if IS_ENABLED(CONFIG_ZMK_BLE)
-    for (uint8_t profile = 0; profile < CONFIG_ZMK_BLE_PROFILE_COUNT; profile++) {
+    for (uint8_t profile = 0; profile < ZMK_BLE_PROFILE_COUNT; profile++) {
         struct zmk_endpoint_instance ble = {
             .transport = ZMK_TRANSPORT_BLE,
             .ble = {.profile_index = profile},
