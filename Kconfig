@@ -1,0 +1,38 @@
+config ZMK_DEFAULT_LAYER
+    bool "Default layer per endpoint and per OS"
+    depends on !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
+    help
+      Remember a default layer per endpoint (USB, each BLE profile) and
+      optionally per detected host OS, and activate it automatically when the
+      active endpoint or the detected OS changes.
+
+if ZMK_DEFAULT_LAYER
+
+# Layers between [min, max] (inclusive) can be configured as a default layer.
+config ZMK_DEFAULT_LAYER_MIN_INDEX
+    int "min layer index configurable as default layer"
+    default 0
+
+config ZMK_DEFAULT_LAYER_MAX_INDEX
+    int "max layer index configurable as default layer"
+    default 0
+
+config ZMK_DEFAULT_LAYER_OS_MAPPING
+    bool "Per-OS default layers"
+    default y
+    depends on ZMK_OS_DETECTION
+    help
+      Keep one default layer per detected host OS. An endpoint whose value is
+      the "from OS" sentinel (-2) resolves its layer through this mapping.
+      Requires zmk-feature-os-detection.
+
+config ZMK_DEFAULT_LAYER_STUDIO_RPC
+    bool "Expose default layers through a custom Studio RPC subsystem"
+    default y
+    depends on ZMK_STUDIO
+    help
+      Register the cormoran__default_layer custom subsystem so ZMK Studio /
+      DYA Studio can read and change the per-endpoint and per-OS default
+      layers.
+
+endif
