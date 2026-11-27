@@ -1,7 +1,7 @@
 # zmk-feature-default-layer-os
 
 Per-endpoint **and per-OS** default layers for ZMK, with a custom Studio RPC
-subsystem so [DYA Studio](https://github.com/bakajaan/dya-studio) can configure
+subsystem so [DYA Studio](https://github.com/lionexile-cpu/dya-studio) can configure
 them over BLE/USB.
 
 This is a drop-in replacement for
